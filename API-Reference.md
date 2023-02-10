@@ -30,18 +30,37 @@ This also load the mod in game. (This will not refresh the mission binder.)
   "SteamID": "2324805341",
   "ModID": "tepelsMissions",
   "Title": "tepel's Missions",
-  "Missions": [
-    {
+  "Missions": [{
       "Title": "Grammaphobia",
       "MissionID": "mod_tepelsMissions_mission 1",
       "Description": "Sorry, but I can only read sphenogram. ",
+      "FactoryMode": "Static",
+      "BombData": [...],
+      "BombCount": 1,
       "StartURL": "http://localhost:8095/startMission?steamID=2324805341&missionID=mod_tepelsMissions_mission 1"
-    },...
-  ],
+  }],
   "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341"
 }
 
 ```
+
+`BombData` includes information about the bomb(s) that spawns in the mission.
+
+```json
+{
+    "TimeLimit": 7260.0,
+    "NumStrikes": 8,
+    "TimeBeforeNeedyActivation": 90,
+    "FrontFaceOnly": false,
+    "OptionalWidgetCount": 5,
+    "ComponentPools": [
+        [
+            "GSNineBall"
+        ],...
+    ]
+}
+```
+
 
 ## `http://localhost:{port}/loadMission?steamID={steamID}`
 
