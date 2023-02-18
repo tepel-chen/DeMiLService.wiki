@@ -23,7 +23,13 @@ Please note that all unloaded mods can be loaded through following API even if t
 ## `http://localhost:{port}/missionDetail?steamID={steamID}`
 
 Shows detail of the mission pack, as well as all the available missions.
-This also load the mod in game. (This will not refresh the mission binder.)
+This also load the mod in game. 
+
+Following query parameters are also accepted.
+* `refreshBinder=false` - Binder will not refresh after the code is run. Default `true`.
+
+
+
 ### Result
 ```json
 {
@@ -44,6 +50,7 @@ This also load the mod in game. (This will not refresh the mission binder.)
 
 ```
 
+
 `BombData` includes information about the bomb(s) that spawns in the mission.
 
 ```json
@@ -62,9 +69,49 @@ This also load the mod in game. (This will not refresh the mission binder.)
 ```
 
 
+## `http://localhost:{port}/tocDetail?steamID={steamID}`
+
+Shows detail of the mission pack, the table of contents, sections and mission detail.
+This also load the mod in game.
+
+Following query parameters are also accepted.
+* `refreshBinder=false` - Binder will not refresh after the code is run. Default `true`.
+
+
+### Result
+```json
+{
+  "SteamID": "2324805341",
+  "ModID": "tepelsMissions",
+  "Title": "tepel's Missions",
+  "ToCs": [
+    {
+      "Title": "tepel's mission",
+      "Sections": [
+        {
+          "Title": "Big bombs",
+          "SectionNum": 1,
+          "Missions": [...]
+        },...
+      ]
+    },...
+  ],
+  "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341"
+}
+
+```
+
+`Missions` includes information about the missions included in the section.
+See the previous section for details.
+
+
 ## `http://localhost:{port}/loadMission?steamID={steamID}`
 
 Loads the mod in game and refresh the mission binder.
+
+Following query parameters are also accepted.
+* `refreshBinder=false` - Binder will not refresh after the code is run. Default `true`.
+
 ### Result
 ```json
 {
@@ -92,7 +139,8 @@ Following query parameters are also accepted.
 ## `http://localhost:{port}/saveAndDisable`
 
 Save mission pack data to the DeMiL setting file(Modsettings/DeMiLService.json), and disables the mods.
-Disabling only happens after the game is rebooted.
+The game will enter the mod manager and leave immidiately.
+This is only possible in setup room.
 
 ### Result
 ```
@@ -109,5 +157,16 @@ Disabling only happens after the game is rebooted.
 }
 ```
 
+
+## `http://localhost:{port}/version`
+
+Print current installed version of DeMiL.
+
+### Result
+```
+{
+  "Version": "1.2.1"
+}
+```
 
 
