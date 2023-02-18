@@ -1,5 +1,5 @@
 
-Following APIs are available. They accept any HTTP request method(although they probably shoouldn't)
+Following APIs are available. They accept any HTTP request method(although they probably shouldn't)
 
 
 ## `http://localhost:{port}/missions`
