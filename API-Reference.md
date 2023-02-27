@@ -115,16 +115,57 @@ Following query parameters are also accepted.
 ### Result
 ```json
 {
-  "Loaded mission": "2324805341"
+  "LoadedMission": "2324805341"
 }
 ```
 
-## `http://localhost:{port}/startMission?&missionID={missionID}`
+## `http://localhost:{port}/startMission?missionID={missionID}`
 
 Start the mission with specified mission ID.
 
 Following query parameters are also accepted.
 * `steamID={steamID}` - Load the specified mod before starting the mission. 
+* `seed={seed}` - Specify mission seed.
+* `force=true` - Start the mission without checking the mission can be run in the current setting.
+
+### Result
+```json
+{
+  "MissionID": "mod_tepelsMissions_mission 1",
+  "Seed": "-1"
+}
+```
+
+If there are missing mods, the list of missing moduleIDs will be returned.
+```json
+{
+  "MissionID": "mod_tepelsMissions_mission 1",
+  "MissingModules": ["OneDimensionalMaze", ...]
+}
+```
+If there too many modules that no bomb casing can hold them, the numbers will be returned.
+In general case:
+```json
+{
+  "MissionID": "mod_tepelsMissions_mission 1",
+  "MaximumSupportedModulesCount": 11,
+  "MissionModulesCount": 15
+}
+```
+If front face only mission:
+```json
+{
+  "MissionID": "mod_tepelsMissions_mission 1",
+  "MaximumSupportedFrontfaceModulesCount": 11,
+  "MissionModulesCount": 15
+}
+```
+
+## `http://localhost:{port}/startMission?missionName={missionName}&steamID={steamID}`
+
+Start the mission with specified mission name in the specified mission pack. If mission with the exact name exist, or there are only one mission that partially match the name, the mission will be activated.
+
+Following query parameters are also accepted.
 * `seed={seed}` - Specify mission seed.
 * `force=true` - Start the mission without checking the mission can be run in the current setting.
 
@@ -135,6 +176,7 @@ Following query parameters are also accepted.
   "Seed": "-1"
 }
 ```
+See the previous section for errors.
 
 ## `http://localhost:{port}/saveAndDisable`
 
@@ -145,7 +187,7 @@ This is only possible in setup room.
 ### Result
 ```
 {
-  "Saved missions": [
+  "SavedMissions": [
     {
       "SteamID": "2324805341",
       "ModID": "tepelsMissions",
@@ -163,10 +205,18 @@ This is only possible in setup room.
 Print current installed version of DeMiL.
 
 ### Result
-```
+```json
 {
-  "Version": "1.2.1"
+  "Version": "2.0.0"
 }
 ```
 
-
+## Errors
+If any errors occurred while running the query, error object will be returned in the following form:
+```json
+{
+  "ERROR": "",
+  "stacktrace": ""
+}
+```
+There are some entrypoints that returns unique error object. See the corresponding sections for details.
