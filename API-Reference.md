@@ -45,7 +45,8 @@ Following query parameters are also accepted.
       "BombCount": 1,
       "StartURL": "http://localhost:8095/startMission?steamID=2324805341&missionID=mod_tepelsMissions_mission 1"
   }],
-  "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341"
+  "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341",
+  "Version": "2.1.0"
 }
 
 ```
@@ -64,7 +65,8 @@ Following query parameters are also accepted.
         [
             "GSNineBall"
         ],...
-    ]
+    ],
+    "Version": "2.1.0"
 }
 ```
 
@@ -96,7 +98,8 @@ Following query parameters are also accepted.
       ]
     },...
   ],
-  "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341"
+  "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341",
+  "Version": "2.1.0"
 }
 
 ```
@@ -115,7 +118,8 @@ Following query parameters are also accepted.
 ### Result
 ```json
 {
-  "LoadedMission": "2324805341"
+  "LoadedMission": "2324805341",
+  "Version": "2.1.0"
 }
 ```
 
@@ -132,7 +136,8 @@ Following query parameters are also accepted.
 ```json
 {
   "MissionID": "mod_tepelsMissions_mission 1",
-  "Seed": "-1"
+  "Seed": "-1",
+  "Version": "2.1.0"
 }
 ```
 
@@ -140,7 +145,8 @@ If there are missing mods, the list of missing moduleIDs will be returned.
 ```json
 {
   "MissionID": "mod_tepelsMissions_mission 1",
-  "MissingModules": ["OneDimensionalMaze", ...]
+  "MissingModules": ["OneDimensionalMaze", ...],
+  "Version": "2.1.0"
 }
 ```
 If there too many modules that no bomb casing can hold them, the numbers will be returned.
@@ -149,7 +155,8 @@ In general case:
 {
   "MissionID": "mod_tepelsMissions_mission 1",
   "MaximumSupportedModulesCount": 11,
-  "MissionModulesCount": 15
+  "MissionModulesCount": 15,
+  "Version": "2.1.0"
 }
 ```
 If front face only mission:
@@ -157,7 +164,17 @@ If front face only mission:
 {
   "MissionID": "mod_tepelsMissions_mission 1",
   "MaximumSupportedFrontfaceModulesCount": 11,
-  "MissionModulesCount": 15
+  "MissionModulesCount": 15,
+  "Version": "2.1.0"
+}
+```
+If there too many bombs that no room can hold them, the numbers will be returned.
+```json
+{
+  "MissionID": "mod_tepelsMissions_mission 1",
+  "MaximumSupportedBombsCount": 4,
+  "MissionBombsCount": 8,
+  "Version": "2.1.0"
 }
 ```
 
@@ -173,7 +190,8 @@ Following query parameters are also accepted.
 ```
 {
   "MissionID": "mod_tepelsMissions_mission 1",
-  "Seed": "-1"
+  "Seed": "-1",
+  "Version": "2.1.0"
 }
 ```
 See the previous section for errors.
@@ -195,7 +213,8 @@ This is only possible in setup room.
       "LoadURL": "http://localhost:8095/loadMission?steamID=2324805341",
       "DetailURL": "http://localhost:8095/missionDetail?steamID=2324805341"
     },...
-  ]
+  ],
+  "Version": "2.1.0"
 }
 ```
 
@@ -207,7 +226,7 @@ Print current installed version of DeMiL.
 ### Result
 ```json
 {
-  "Version": "2.0.0"
+  "Version": "2.1.0"
 }
 ```
 
@@ -216,7 +235,8 @@ If any errors occurred while running the query, error object will be returned in
 ```json
 {
   "ERROR": "",
-  "stacktrace": ""
+  "stacktrace": "",
+  "Version": "2.1.0"
 }
 ```
 There are some entrypoints that returns unique error object. See the corresponding sections for details.
