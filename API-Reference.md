@@ -238,7 +238,7 @@ If any errors occurred while running the query, error object will be returned in
 ```json
 {
   "ERROR": "",
-  "stacktrace": "",
+  "Stacktrace": "",
   "Version": "2.1.0"
 }
 ```
