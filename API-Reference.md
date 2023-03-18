@@ -180,7 +180,10 @@ If there too many bombs that no room can hold them, the numbers will be returned
 
 ## `http://localhost:{port}/startMission?missionName={missionName}&steamID={steamID}`
 
-Start the mission with specified mission name in the specified mission pack. If mission with the exact name exist, or there are only one mission that partially match the name, the mission will be activated.
+Start the mission with specified mission name in the specified mission pack. All spaces before and after the query and the mission names are ignored, and they are case insensitive. The game will search for missions in the following order, and start the mission if there is only one mission that satisfies the condition. If there are multiple missions that satisfies the condition, error will be returned.
+* The query exactly matches the name
+* "The " + query exactly matches the name
+* The query partially matches the name
 
 Following query parameters are also accepted.
 * `seed={seed}` - Specify mission seed.
